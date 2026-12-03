@@ -1,0 +1,118 @@
+/* Account statements: the printed invoice's styles (invoice-print.css: the sheet, header, boxes, bordered table, page
+   rules and print media) plus the statement's own rows. Always A4. Black on white, thin rules, no fills. */
+
+.st-title {
+  font-size: 12pt;
+  letter-spacing: 1pt;
+}
+
+/* The summary box: label on the left, amount on the right, the closing balance ruled off and bold. */
+.st-summary {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.st-summary th,
+.st-summary td {
+  padding: 0.4mm 0;
+}
+
+.st-summary th {
+  text-align: left;
+  font-weight: 400;
+  color: #333;
+}
+
+.st-summary td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.st-summary tr.ip-strong th,
+.st-summary tr.ip-strong td {
+  padding-top: 0.9mm;
+  border-top: 0.75pt solid;
+  color: #000;
+  font-weight: 700;
+}
+
+.st-note {
+  text-align: left;
+}
+
+.st-rows .st-date {
+  width: 21mm;
+}
+
+/* An entry and its document lines stay on one page where they fit. */
+.st-entry {
+  break-inside: avoid;
+}
+
+.st-void {
+  display: inline-block;
+  margin-left: 1.5mm;
+  padding: 0 0.8mm;
+  border: 0.5pt solid;
+  font-size: var(--ip-small);
+  font-weight: 700;
+  letter-spacing: 0.5pt;
+  line-height: 1.25;
+}
+
+.st-empty {
+  padding: 3mm;
+  text-align: center;
+  font-style: italic;
+  color: #333;
+}
+
+.st-opening td {
+  border-bottom-width: 1pt;
+}
+
+.st-closing td {
+  border-top: 1.5pt solid;
+  border-bottom: 1.5pt solid;
+  font-size: calc(var(--ip-font) + 0.5pt);
+  font-weight: 700;
+}
+
+/* Detailed mode: the lines of an invoice or receipt, under its row, smaller and without the table's cell borders. */
+.st-detail > td {
+  padding-top: 0;
+}
+
+.st-lines {
+  width: 100%;
+  margin: 0.3mm 0 0.8mm;
+  border-collapse: collapse;
+  font-size: var(--ip-small);
+}
+
+.ip-items .st-lines th,
+.ip-items .st-lines td {
+  padding: 0.3mm 1mm;
+  border: 0;
+}
+
+.ip-items .st-lines thead th {
+  border-top: 0;
+  border-bottom: 0.5pt solid;
+  color: #333;
+  font-weight: 600;
+}
+
+.st-doc-totals {
+  margin: 0;
+  padding: 0 1mm 0.5mm;
+  text-align: right;
+  font-size: var(--ip-small);
+  font-weight: 600;
+}
+
+.st-footnote {
+  margin: 3mm 0 0;
+  font-size: var(--ip-small);
+  color: #333;
+}
